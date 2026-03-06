@@ -1,0 +1,86 @@
+openapi: 3.1.0
+info:
+  title: SBDE API
+  version: 1.0.0
+servers:
+  - url: https://api.sbde.app
+paths:
+  /v1/auth/register:
+    post:
+      summary: Register user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Created
+  /v1/auth/login:
+    post:
+      summary: Login user
+      responses:
+        '200':
+          description: OK
+  /v1/tracked-products:
+    post:
+      summary: Add tracked product
+      responses:
+        '201':
+          description: Created
+    get:
+      summary: List tracked products
+      responses:
+        '200':
+          description: OK
+  /v1/tracked-products/{id}:
+    delete:
+      summary: Remove tracked product
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '204':
+          description: Deleted
+  /v1/prices/{product_listing_id}/history:
+    get:
+      summary: Fetch price history
+      responses:
+        '200':
+          description: OK
+  /v1/recommendations/{product_listing_id}:
+    post:
+      summary: Generate AI recommendation
+      responses:
+        '200':
+          description: OK
+    get:
+      summary: Get latest recommendation
+      responses:
+        '200':
+          description: OK
+  /v1/alerts/send:
+    post:
+      summary: Send price alerts
+      responses:
+        '202':
+          description: Accepted
+  /v1/deals/trending:
+    get:
+      summary: Fetch trending deals
+      responses:
+        '200':
+          description: OK
+
+components:
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, minLength: 8 }
+        name: { type: string }
