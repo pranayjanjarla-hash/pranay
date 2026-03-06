@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "SBDE Price Tracker",
+  "version": "1.0.0",
+  "description": "Track ecommerce product prices and get AI buying recommendations.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://*.amazon.*/*",
+    "https://*.flipkart.com/*",
+    "https://*.myntra.com/*",
+    "https://*.ajio.com/*",
+    "https://*.nykaa.com/*",
+    "https://*.udemy.com/*",
+    "https://*.coursera.org/*"
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Track with SBDE"
+  },
+  "background": {
+    "service_worker": "src/background/service_worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*"],
+      "js": ["src/content/track_button.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
